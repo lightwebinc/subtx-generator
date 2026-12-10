@@ -3,7 +3,7 @@ module github.com/lightwebinc/subtx-generator
 go 1.26.2
 
 require (
-	github.com/lightwebinc/shard-common v0.27.3
+	github.com/lightwebinc/shard-common v0.29.0
 	golang.org/x/sys v0.51.0
 )
 
