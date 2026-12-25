@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">subtx-generator: test traffic for the multicast pipeline</title>
+  <desc id="d">subtx-gen makes random transaction frames at a set rate, with gaps in the sequence numbers on request, and the push senders make test subtrees and blocks. They feed a shard-proxy under test, which sends to a shard-listener; the gaps exercise the listener's requests to a retry-endpoint. tunnel-sink plays the consumer and logs what is delivered.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- generator -->
+  <rect class="key" x="24" y="40" width="210" height="126" rx="12"/>
+  <text class="w" x="40" y="72">subtx-gen</text>
+  <text class="wb" x="40" y="98">random transaction frames</text>
+  <text class="wb" x="40" y="116">at a set rate, with gaps in</text>
+  <text class="wb" x="40" y="134">the numbers on request</text>
+
+  <!-- push senders -->
+  <rect class="box" x="24" y="234" width="210" height="86" rx="12"/>
+  <text class="h" x="40" y="264">Push senders</text>
+  <text class="s" x="40" y="284">test subtrees and blocks</text>
+  <text class="s" x="40" y="301">on the proxy's push lanes</text>
+
+  <path class="line" d="M234 103H262V150H286" marker-end="url(#a)"/>
+  <path class="line" d="M234 277H262V176H286" marker-end="url(#a)"/>
+
+  <!-- proxy -->
+  <rect class="box" x="290" y="120" width="190" height="86" rx="12"/>
+  <text class="h" x="306" y="150">shard-proxy</text>
+  <text class="s" x="306" y="170">under test: forwards</text>
+  <text class="s" x="306" y="187">to multicast groups</text>
+
+  <path class="plane" d="M480 163H536" marker-end="url(#b)"/>
+
+  <!-- listener -->
+  <rect class="box" x="540" y="120" width="190" height="86" rx="12"/>
+  <text class="h" x="556" y="150">shard-listener</text>
+  <text class="s" x="556" y="170">under test: sees the</text>
+  <text class="s" x="556" y="187">gaps, asks for retries</text>
+
+  <path class="line" d="M600 206V270" marker-end="url(#a)"/>
+  <text class="lab" x="612" y="243">NACK</text>
+
+  <!-- retry endpoint -->
+  <rect class="box" x="540" y="274" width="190" height="86" rx="12"/>
+  <text class="h" x="556" y="304">retry-endpoint</text>
+  <text class="s" x="556" y="324">under test: answers</text>
+  <text class="s" x="556" y="341">the listener's NACKs</text>
+
+  <!-- sink -->
+  <path class="line" d="M730 163H776" marker-end="url(#a)"/>
+  <rect class="key" x="780" y="108" width="160" height="110" rx="12"/>
+  <text class="w" x="796" y="138">tunnel-sink</text>
+  <text class="wb" x="796" y="162">plays the consumer:</text>
+  <text class="wb" x="796" y="180">receives and logs</text>
+  <text class="wb" x="796" y="198">what is delivered</text>
+
+  <text class="lab" x="24" y="386">A test tool, not a production component: the senders never join multicast groups or receive frames.</text>
+</svg>
