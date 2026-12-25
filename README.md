@@ -10,6 +10,8 @@ Random BSV-over-UDP frame generator for load and functional testing of
 [`shard-proxy`](https://github.com/lightwebinc/shard-proxy)
 and [`shard-listener`](https://github.com/lightwebinc/shard-listener).
 
+![subtx-gen and the push senders feed test traffic to a shard-proxy and shard-listener under test, and tunnel-sink logs what is delivered](docs/figures/test-traffic.svg)
+
 Supports v1 (44-byte header) and BRC-124/v2 (92-byte header, with
 `HashKey`, `SeqNum`, `SubtreeID`) frame formats and is designed for
 multi-core line-rate emission. Note: `HashKey` and `SeqNum` are emitted
