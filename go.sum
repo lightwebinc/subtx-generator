@@ -1,6 +1,6 @@
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
-github.com/lightwebinc/shard-common v0.29.1 h1:77bDd0mdX715WiijP+md2SvGVJOgUUetK5FCD/iKAZk=
-github.com/lightwebinc/shard-common v0.29.1/go.mod h1:Vgc53QrB3rgh7YKwZCRl92a7g0fizzRMm9wJ6v/fJCI=
+github.com/lightwebinc/shard-common v0.34.0 h1:W1xMqSmRrV9Gw5Zsl+TPQRcD8RNlqu2CUameTU2Z70g=
+github.com/lightwebinc/shard-common v0.34.0/go.mod h1:Vgc53QrB3rgh7YKwZCRl92a7g0fizzRMm9wJ6v/fJCI=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
 golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=

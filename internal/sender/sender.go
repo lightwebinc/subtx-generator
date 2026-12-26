@@ -127,7 +127,7 @@ type Config struct {
 	// ModeDirectMulticast fields.
 	EgressIface *net.Interface // outbound NIC for multicast egress
 	BindSource  net.IP         // IPv6 source bound on every egress socket; included in HashKey
-	MCPrefix    uint16         // upper 16 bits of the IPv6 group address (e.g. 0xFF35 for SSM/site)
+	MCPrefix    uint16         // upper 16 bits of the IPv6 group address (e.g. 0xFF05 for SSM/site)
 	MCGroupID   uint16         // IANA group-id (bytes 12-13); default 0x000B
 	EgressPort  int            // destination UDP port written into every multicast datagram
 }
