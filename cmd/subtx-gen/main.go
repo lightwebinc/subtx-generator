@@ -66,8 +66,8 @@ func main() {
 		bindSource            = flag.String("bind-source", "", "direct-multicast: IPv6 source bound on every egress socket; MUST match the value operators publish in the shard-manifest publishers list")
 		egressIface           = flag.String("egress-iface", "", "direct-multicast: outbound interface for multicast egress")
 		mcGroupIDFlag         = flag.String("mc-group-id", "0x000B", "direct-multicast: IANA group-id (bytes 12-13)")
-		sourceModeFlag        = flag.String("source-mode", "asm", "direct-multicast: addressing model asm|ssm (selects FF05/FF35/FF3E prefix)")
-		mcScopeFlag           = flag.String("scope", "site", "direct-multicast: multicast scope (site|global; in SSM mode follows shard.Prefix)")
+		sourceModeFlag        = flag.String("source-mode", "asm", "direct-multicast: addressing model asm|ssm (groups are FF0X::B in both; asm is site scope only)")
+		mcScopeFlag           = flag.String("scope", "site", "direct-multicast: multicast scope site|global (FF05 or FF0E prefix; global needs -source-mode ssm)")
 		egressPort            = flag.Int("egress-port", 9001, "direct-multicast: destination UDP port for multicast datagrams")
 	)
 	flag.Usage = func() {

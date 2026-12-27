@@ -44,8 +44,8 @@ BRC-127 SubtreeGroupAnnounce datagrams via TCP.
 | `-mode` | `unicast` | Send mode: `unicast` (default; forward to the proxy via `-addr`) or `direct-multicast` (skip the proxy and emit directly to the SSM data plane; see [Source-Specific Multicast design](https://github.com/lightwebinc/bsv-multicast/blob/main/DESIGN.md#source-specific-multicast-ssm)). |
 | `-bind-source` | `""` | direct-multicast: IPv6 literal bound on every egress socket. Required when `-mode=direct-multicast`. MUST be added to the shard-manifest publishers list so receivers' `(S,G)` joins include this generator. |
 | `-egress-iface` | `""` | direct-multicast: outbound interface for multicast egress (used for `IPV6_MULTICAST_IF`). |
-| `-source-mode` | `asm` | direct-multicast: addressing model `asm` or `ssm` (selects FF05/FF35/FF3E prefix via `shard.Prefix`). |
-| `-scope` | `site` | direct-multicast: multicast scope (`site` or `global`). Combined with `-source-mode` to compute the prefix. |
+| `-source-mode` | `asm` | direct-multicast: addressing model `asm` or `ssm`. The groups are `FF0X::B:idx` in both; `asm` is site scope only (`shard.Prefix` rejects `asm` with `-scope global`). |
+| `-scope` | `site` | direct-multicast: multicast scope, `site` (prefix `FF05`) or `global` (prefix `FF0E`, needs `-source-mode ssm`). |
 | `-mc-group-id` | `0x000B` | direct-multicast: IANA group-id (bytes 12–13 of the destination IPv6). |
 | `-egress-port` | `9001` | direct-multicast: destination UDP port written into every multicast datagram. |
 
